@@ -24,7 +24,8 @@ if (BUILD_DEPS)
 
     # CRT Libraries
     add_subdirectory(crt/aws-c-common)
-    if (UNIX AND NOT APPLE)
+    # Build aws-lc and s2n-tls on Linux and macOS, but not on other Apple platforms (iOS, tvOS).
+    if (UNIX AND NOT BYO_CRYPTO AND (NOT APPLE OR CMAKE_SYSTEM_NAME STREQUAL "Darwin"))
         include(AwsPrebuildDependency)
         if (NOT USE_OPENSSL)
             set(AWSLC_CMAKE_ARGUMENTS
